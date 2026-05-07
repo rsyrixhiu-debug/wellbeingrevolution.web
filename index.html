@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Well-Being Revolution Project</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background:#0a0f1d;
+    color:#e5e7eb;
+}
+
+/* NAV */
+nav{
+    position:fixed;
+    width:100%;
+    padding:18px 60px;
+    display:flex;
+    justify-content:space-between;
+    background:rgba(10,15,29,0.8);
+    backdrop-filter:blur(12px);
+    z-index:100;
+}
+
+nav a{
+    color:#e5e7eb;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:500;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    background:radial-gradient(circle at top,#1e293b,#0a0f1d);
+}
+
+.hero h1{
+    font-size:78px;
+    font-weight:900;
+    letter-spacing:-2px;
+}
+
+.hero span{
+    background:linear-gradient(90deg,#38bdf8,#22c55e);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    max-width:800px;
+    margin-top:20px;
+    color:#94a3b8;
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* SECTION */
+.section{
+    padding:120px 80px;
+    max-width:1200px;
+    margin:auto;
+}
+
+h2{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+/* TEXT BLOCK */
+.text{
+    color:#94a3b8;
+    font-size:17px;
+    line-height:1.8;
+    max-width:900px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    margin-top:40px;
+}
+
+/* CARD */
+.card{
+    background:#111827;
+    padding:28px;
+    border-radius:16px;
+    border-left:4px solid #38bdf8;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+/* IMAGE */
+img{
+    width:100%;
+    border-radius:16px;
+    margin:30px 0;
+}
+
+/* CHART */
+.chart-box{
+    background:#111827;
+    padding:30px;
+    border-radius:16px;
+    margin-top:40px;
+}
+
+/* HIGHLIGHT BOX */
+.highlight{
+    background:linear-gradient(90deg,#38bdf8,#22c55e);
+    padding:25px;
+    border-radius:16px;
+    color:black;
+    font-weight:600;
+    margin-top:30px;
+}
+
+/* FADE */
+.fade{
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.8s;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:50px;
+    background:#050814;
+    margin-top:100px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div><b>Well-Being Project</b></div>
+    <div>
+        <a href="#well">Well-being</a>
+        <a href="#inn">Innovation</a>
+        <a href="#cit">Citizenship</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Well-Being <span>Revolution</span></h1>
+    <p>
+        A detailed academic investigation into student well-being, technological influence, and civic responsibility in modern society.
+    </p>
+</section>
+
+<!-- WELLBEING -->
+<section class="section fade" id="well">
+    <h2>1. Well-Being in Modern Education</h2>
+
+    <p class="text">
+        Well-being refers to the complete state of physical, mental, and emotional health.
+        In the modern education system, students are exposed to increasing academic pressure,
+        digital overload, and social expectations that significantly affect their psychological balance.
+    </p>
+
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+
+    <div class="grid">
+        <div class="card">
+            <h3>Academic Pressure</h3>
+            <p>Continuous exams and expectations create long-term stress patterns.</p>
+        </div>
+
+        <div class="card">
+            <h3>Mental Health</h3>
+            <p>Anxiety, burnout, and emotional fatigue are increasing among teenagers globally.</p>
+        </div>
+
+        <div class="card">
+            <h3>Lifestyle Imbalance</h3>
+            <p>Reduced sleep and lack of physical activity weaken overall health.</p>
+        </div>
+    </div>
+
+    <div class="highlight">
+        Key Insight: Student well-being is directly linked to academic performance and long-term success.
+    </div>
+</section>
+
+<!-- CHART -->
+<section class="section fade">
+    <h2>2. Survey Data Analysis</h2>
+
+    <p class="text">
+        The collected data from students shows consistent patterns across stress, sleep quality, and physical activity levels.
+    </p>
+
+    <div class="chart-box">
+        <canvas id="chart"></canvas>
+    </div>
+</section>
+
+<!-- INNOVATION -->
+<section class="section fade" id="inn">
+    <h2>3. Innovation & Digital Transformation</h2>
+
+    <p class="text">
+        Technology has become a fundamental part of education. Artificial intelligence, digital platforms,
+        and online learning systems are reshaping how students access and process knowledge.
+    </p>
+
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+
+    <div class="grid">
+        <div class="card">
+            <h3>Artificial Intelligence</h3>
+            <p>AI systems personalize learning experiences and increase efficiency.</p>
+        </div>
+
+        <div class="card">
+            <h3>Digital Education</h3>
+            <p>Online platforms allow global access to knowledge and resources.</p>
+        </div>
+
+        <div class="card">
+            <h3>Risks</h3>
+            <p>Excessive screen time can reduce attention span and mental balance.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CITIZENSHIP -->
+<section class="section fade" id="cit">
+    <h2>4. Citizenship & Social Responsibility</h2>
+
+    <p class="text">
+        Active citizenship involves participation in society, awareness of global issues, and contribution to collective well-being.
+        Young people play a critical role in shaping sustainable and responsible communities.
+    </p>
+
+    <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d">
+
+    <div class="grid">
+        <div class="card">
+            <h3>Community Engagement</h3>
+            <p>Volunteering and participation strengthen social bonds.</p>
+        </div>
+
+        <div class="card">
+            <h3>Environmental Awareness</h3>
+            <p>Reducing waste and protecting nature ensures future sustainability.</p>
+        </div>
+
+        <div class="card">
+            <h3>Youth Impact</h3>
+            <p>Students are key drivers of social and environmental change.</p>
+        </div>
+    </div>
+
+    <div class="highlight">
+        Final Conclusion: Balanced well-being, responsible innovation, and active citizenship create a sustainable future.
+    </div>
+</section>
+
+<footer>
+    English Project
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            e.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".fade").forEach(el=>{
+    observer.observe(el);
+});
+
+new Chart(document.getElementById("chart"), {
+    type: "bar",
+    data: {
+        labels: ["Stress", "Sleep Issues", "Low Activity"],
+        datasets: [{
+            label: "% of Students",
+            data: [72, 65, 58],
+            backgroundColor: "#38bdf8"
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

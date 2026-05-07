@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Well-being</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script defer src="script.js"></script>
+</head>
+
+<body>
+
+<nav>
+    <a href="index.html">Home</a>
+</nav>
+
+<!-- HERO IMAGE SECTION -->
+<section class="section split hidden">
+    <div>
+        <h2>Understanding Well-Being</h2>
+        <p>
+            Well-being is not only about physical health. It includes emotional balance,
+            mental strength, and the ability to manage stress in daily life.
+        </p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659">
+</section>
+
+<!-- PROBLEMS -->
+<section class="section hidden">
+    <h2>Challenges Students Face</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Stress</h3>
+            <p>Academic pressure leads to constant stress.</p>
+        </div>
+        <div class="card">
+            <h3>Sleep Deprivation</h3>
+            <p>Many students sleep less than recommended.</p>
+        </div>
+        <div class="card">
+            <h3>Mental Health</h3>
+            <p>Anxiety and burnout are increasing.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CHART -->
+<section class="section hidden">
+    <h2>Survey Insights</h2>
+    <canvas id="chart"></canvas>
+</section>
+
+<footer>
+    <p>English Project</p>
+</footer>
+
+<script>
+new Chart(document.getElementById("chart"), {
+    type: "line",
+    data: {
+        labels: ["Stress", "Sleep", "Exercise"],
+        datasets: [{
+            data: [70, 60, 50],
+            borderColor: "#38bdf8",
+            tension: 0.4
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
